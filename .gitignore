@@ -1,0 +1,26 @@
+# --- Simulink build and cache files ---
+slprj/
+*.slxc
+*.autosave
+*.slx.r20*
+*.mdl.r20*
+*.bak
+
+# --- Simulink Coder / QUARC / QLabs build output ---
+*_quarc_win64/
+*_grt_rtw/
+*_ert_rtw/
+*.rt-win64
+*.mexw64
+codegen/
+
+# --- MATLAB ---
+*.asv
+*.m~
+octave-workspace
+
+# --- OS and editor junk ---
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
