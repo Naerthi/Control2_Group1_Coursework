@@ -23,11 +23,11 @@ if isempty(Controller) || t == 0
     % Q weights the state deviation from upright [theta alpha theta_dot alpha_dot]
     % R weights the control effort (voltage)
 
-    Q = [100 0 0 0;   % theta
-         0 100 0 0;    % alpha  
+    Q = [25 0 0 0;   % theta
+         0 20 0 0;    % alpha  
          0 0 1 0;     % theta dot
          0 0 0 1];    % alpha dot
-    R = 1;            % Penalise control effort
+    R = 6;            % Penalise control effort
 
     N = 10;            % Prediction horizon
     
