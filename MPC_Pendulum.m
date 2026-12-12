@@ -29,8 +29,20 @@ if isempty(Controller) || t == 0
          0 0 0 1];    % alpha dot
     R = 6;            % Penalise control effort
 
+
+
     N = 10;            % Prediction horizon
     
+    % change Q and N values easily
+    if evalin('base','exist(''MPC_Q'',''var'')')
+        Q = evalin('base','MPC_Q');
+    end
+    if evalin('base','exist(''MPC_R'',''var'')')
+        R = evalin('base','MPC_R');
+    end
+    if evalin('base','exist(''MPC_N'',''var'')')
+        N = evalin('base','MPC_N');
+    end
     
     %% --- 2) Constraints --------------------------------
     % Input constraints: magnitude and rate
