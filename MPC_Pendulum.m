@@ -50,6 +50,19 @@ if isempty(Controller) || t == 0
     u_max = 10;               % V, below the 10 V saturation
     du_max = 2;            % V per 2 ms step (= 50 V/s)
     use_terminal = true;     % turn off when no need terminal cost
+
+    if evalin('base','exist(''MPC_umax'',''var'')')
+        u_max  = evalin('base','MPC_umax');  
+    end
+
+    if evalin('base','exist(''MPC_dumax'',''var'')')
+        du_max = evalin('base','MPC_dumax'); 
+    end
+    
+    if evalin('base','exist(''MPC_useP'',''var'')')
+        use_terminal = evalin('base','MPC_useP'); 
+    end
+
                       
     %% --- 3) Terminal cost from LQR (stability) -----------------------
     % P solves the discrete Riccati equation for (A,B,Q,R).
@@ -76,6 +89,7 @@ if isempty(Controller) || t == 0
     % Build cost and constraints
     constraints = [];
     objective = 0;
+
 
     %% --- 5) Stage cost, dynamics, and constraints --------------------
     for k = 1:N
